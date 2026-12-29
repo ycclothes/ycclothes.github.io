@@ -76,7 +76,7 @@ body:before{opacity:.34}
 .g,.motto.g,#box.g{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 38%,rgba(70,130,255,.12) 68%,rgba(255,140,80,.18));backdrop-filter:blur(14px) saturate(2.2) brightness(1.12);-webkit-backdrop-filter:blur(14px) saturate(2.2) brightness(1.12);box-shadow:inset 0 2px 2px rgba(255,255,255,.45),inset 0 -12px 24px rgba(110,160,255,.22),inset 8px 0 18px rgba(255,255,255,.07)}
 .rim path{stroke-opacity:.85}
 #blob{background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08))}
-#nav{z-index:4}
+#nav{z-index:3}
 @media(max-width:600px){main{max-width:none}}
 .hero{margin-left:-16px;margin-right:-16px;height:480px}
 #shade{position:fixed;inset:0;z-index:5;background:#0009;opacity:0;visibility:hidden;transition:.35s}
@@ -122,6 +122,18 @@ body.menu #dr{transform:none;visibility:visible}body.menu #shade{opacity:1;visib
 #cp article>svg.i{width:30px;height:30px}
 #box .cta{color:#fff;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 40%,rgba(70,130,255,.18) 68%,rgba(255,140,80,.22));backdrop-filter:blur(14px) saturate(2.2);-webkit-backdrop-filter:blur(14px) saturate(2.2);box-shadow:inset 0 2px 2px rgba(255,255,255,.5),inset 0 -8px 16px rgba(110,160,255,.25),inset 0 0 0 1px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.35)}
 #box .coins{flex-direction:column;gap:10px}#box .val{display:flex;align-items:center;justify-content:center;gap:8px}
+html:has(#veil:not([hidden])),html:has(#veil:not([hidden])) body,html:has(body.menu),body.menu{overflow:hidden;overscroll-behavior:none}
+#veil,#shade{touch-action:none;overscroll-behavior:contain}
+#dr,#pp,#hp,#cp{overscroll-behavior:contain}
+html{scrollbar-gutter:stable}
+#box .buy{order:2;margin-left:8px;padding:11px 14px;font:600 12px Figtree,system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}
+#cd{margin-top:12px}#cd .t{font-size:11px;font-weight:600;letter-spacing:.18em;margin-bottom:6px}
+#cd .r{display:flex;gap:6px;justify-content:center}
+#cd .c{width:54px;padding:8px 0 6px;border-radius:16px}
+#cd b{display:block;font:800 18px Unbounded,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#cd small{font-size:9px;letter-spacing:.08em;opacity:.8}
+.motto.live>.rim path{stroke:#2bff88;stroke-opacity:1;stroke-width:6}
+.motto.live.g{box-shadow:inset 0 0 18px rgba(43,255,136,.65)}
 </style>
 </head>
 <body>
@@ -153,7 +165,7 @@ let s=el.querySelector(':scope>.rim');
 if(!s){el.insertAdjacentHTML('beforeend','<svg class="rim"><path fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/></svg>');s=el.lastChild}
 s.firstChild.setAttribute('d',d)})}
 const soon='<p class="big">COMING SOON</p>';
-const T={coins:'<div class="big coins"><span>AVAILABLE COINS:</span><span class="val">0 <img class="dia" src="data:image/png;base64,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" alt="diamonds"></span></div>',
+const T={coins:'<div class="big coins"><span>AVAILABLE COINS:</span><span class="val"><button class="buy sq g" data-open="buy">PURCHASE MORE</button>0 <img class="dia" src="data:image/png;base64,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" alt="diamonds"></span></div>',
 new:'<h2>New</h2>'+soon,gift:'<h2>Gifts</h2>'+soon,
 ruler:'<h2>Sizes</h2><p class="big">XS | S | M | L | XL</p>',
 truck:'<h2>Shipping</h2>Delivery in 2–4 business days.',
@@ -179,7 +191,7 @@ const D={'Language':['Lingua','Langue','Idioma'],'English':['Inglese','Anglais',
 'New':['Novità','Nouveautés','Novedades'],'Gifts':['Regali','Cadeaux','Regalos'],'Sizes':['Taglie','Tailles','Tallas'],'Delivery':['Consegne','Livraison','Entrega'],'Home':['Home','Accueil','Inicio'],'Search':['Cerca','Chercher','Buscar'],'Favorites':['Preferiti','Favoris','Favoritos'],'Bag':['Borsa','Panier','Bolsa'],
 'AVAILABLE COINS:':['COINS DISPONIBILI:','COINS DISPONIBLES :','COINS DISPONIBLES:'],'COMING SOON':['IN ARRIVO','BIENTÔT','PRÓXIMAMENTE'],'Shipping':['Spedizioni','Expédition','Envíos'],
 'Delivery in 2–4 business days.':['Consegna in 2–4 giorni lavorativi.','Livraison en 2 à 4 jours ouvrés.','Entrega en 2–4 días laborables.'],
-'No favorites yet.':['Nessun preferito per ora.','Aucun favori pour le moment.','Aún no hay favoritos.'],'Your bag is empty.':['La borsa è vuota.','Votre panier est vide.','Tu bolsa está vacía.'],'Close':['Chiudi','Fermer','Cerrar']};
+'No favorites yet.':['Nessun preferito per ora.','Aucun favori pour le moment.','Aún no hay favoritos.'],'Your bag is empty.':['La borsa è vuota.','Votre panier est vide.','Tu bolsa está vacía.'],'Close':['Chiudi','Fermer','Cerrar'],'to represent J1':['per rappresentare J1','pour représenter J1','para representar a J1']};
 let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
 function tr(root){const i=['it','fr','es'].indexOf(lang),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
 while(n=w.nextNode()){if(n.parentNode.closest('script'))continue;if(n.en===undefined)n.en=n.data.trim();if(D[n.en])n.data=(i<0?n.en:D[n.en][i])+(n.en.startsWith('AVAILABLE')?' ':'')}
@@ -239,6 +251,7 @@ Nothing in these terms limits any mandatory consumer rights provided by applicab
 5. PAYMENT POLICY
 YC CLOTHES accepts the payment methods displayed at checkout.
 Available payment methods may include:
+* YC Coins.
 * Credit and debit cards.
 * PayPal.
 * Apple Pay.
@@ -315,15 +328,351 @@ if(!fx||!c.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return
 const off={scale:'1',textShadow:'0 0 0 transparent,0 0 0 transparent',boxShadow:'inset 0 0 0 transparent,inset 0 0 0 transparent'};
 c.animate([off,{scale:'1.12',textShadow:'-2px 0 0 rgba(255,40,90,.95),2px 0 0 rgba(0,210,255,.95)',boxShadow:'inset 7px 0 10px rgba(255,40,90,.7),inset -7px 0 10px rgba(0,190,255,.7)',offset:.45},off],{duration:500,easing:'ease-out'})}
 toc.addEventListener('scroll',()=>{const m=toc.scrollWidth-toc.clientWidth;if(m>0)pick(Math.round(toc.scrollLeft/m*(chips.length-1)),true)},{passive:true});
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)root.classList.remove('on');else if(b.dataset.go){pick(Number(b.dataset.go));arts[b.dataset.go].scrollIntoView({behavior:'smooth'})}});
+root.onclick=(e=>{const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)root.classList.remove('on');else if(b.dataset.go){pick(Number(b.dataset.go));arts[b.dataset.go].scrollIntoView({behavior:'smooth'})}});
 pick(0)}
+const POL_IT=`1. INFORMATIVA SULLA PRIVACY
+Noi di YC CLOTHES rispettiamo la tua privacy e ci impegniamo a proteggere i tuoi dati personali.
+Possiamo raccogliere dati come nome, indirizzo email, numero di telefono, indirizzo di fatturazione, indirizzo di spedizione e dati di pagamento quando effettui un ordine o ci contatti.
+I tuoi dati sono usati per:
+* Elaborare e consegnare i tuoi ordini.
+* Fornire assistenza ai clienti.
+* Inviare aggiornamenti e conferme degli ordini.
+* Migliorare il sito e l’esperienza di acquisto.
+* Rispettare gli obblighi di legge.
+Non vendiamo i tuoi dati personali a terzi. Possono essere condivisi con fornitori di servizi affidabili quando necessario per completare il tuo ordine.
+2. SPEDIZIONI
+Noi di YC CLOTHES ci impegniamo a elaborare e spedire gli ordini il più rapidamente possibile.
+* Gli ordini sono elaborati entro [1–3 giorni lavorativi].
+* Tempo di consegna stimato: [3–7 giorni lavorativi].
+* I costi di spedizione sono calcolati al checkout.
+* Dopo la spedizione riceverai un’email di conferma con le informazioni di tracciamento, quando disponibili.
+I tempi di consegna possono variare in base alla località, a ritardi del corriere e ad altre circostanze fuori dal nostro controllo.
+3. RESI E RIMBORSI
+Vogliamo che tu sia soddisfatto del tuo acquisto.
+Se non sei completamente soddisfatto del tuo ordine, puoi richiedere un reso secondo le leggi applicabili a tutela dei consumatori.
+Per richiedere un reso:
+* Contattaci a [il tuo indirizzo email].
+* Indica il numero dell’ordine.
+* Spiega il motivo del reso.
+* Attendi le nostre istruzioni prima di rispedire l’articolo.
+I prodotti devono essere restituiti nelle condizioni originali, non indossati, non usati e con tutte le etichette originali, fatti salvi i diritti di legge.
+I rimborsi sono effettuati sul metodo di pagamento originale, quando possibile.
+4. TERMINI E CONDIZIONI
+Accedendo e acquistando su YC CLOTHES, accetti i seguenti termini e condizioni.
+* Tutti i prodotti sono soggetti a disponibilità.
+* Le immagini dei prodotti sono presentate nel modo più accurato possibile.
+* I prezzi sono indicati nella valuta applicabile e possono includere le imposte.
+* YC CLOTHES si riserva il diritto di correggere errori di prezzo o di descrizione.
+* Gli ordini possono essere annullati se il pagamento non può essere verificato o i prodotti non sono disponibili.
+* I clienti sono responsabili di fornire informazioni di spedizione corrette.
+Nessuna parte di questi termini limita i diritti inderogabili dei consumatori previsti dalla legge.
+5. PAGAMENTI
+YC CLOTHES accetta i metodi di pagamento mostrati al checkout.
+I metodi disponibili possono includere:
+* YC Coins.
+* Carte di credito e di debito.
+* PayPal.
+* Apple Pay.
+* Google Pay.
+* Altri fornitori di pagamento disponibili.
+Tutti i pagamenti sono gestiti da fornitori sicuri. YC CLOTHES non conserva i dati completi delle carte di credito o di debito.
+6. COOKIE
+Il nostro sito può usare cookie e tecnologie simili per migliorare la tua navigazione.
+I cookie possono essere usati per:
+* Garantire il corretto funzionamento del sito.
+* Ricordare le tue preferenze.
+* Analizzare il traffico del sito.
+* Supportare attività di pubblicità e marketing, quando è richiesto il consenso.
+Puoi gestire le preferenze nelle impostazioni di consenso ai cookie.
+7. DIRITTO DI RECESSO
+I clienti nell’Unione Europea hanno in genere il diritto di recedere da un acquisto online entro 14 giorni dal ricevimento della merce, senza fornire motivazioni, salvo le eccezioni di legge.
+Per esercitare questo diritto, devi comunicarlo a YC CLOTHES tramite la nostra email ufficiale.
+I rimborsi sono gestiti secondo la normativa a tutela dei consumatori.
+8. CONTATTI E ASSISTENZA
+Per domande sul tuo ordine, sui prodotti o sulle nostre politiche, contattaci.
+* Brand: YC CLOTHES
+* Email: [il tuo indirizzo email]
+* Sito web: [l’indirizzo del tuo sito]
+* Assistenza clienti: [i tuoi orari di assistenza]
+Faremo il possibile per risponderti al più presto.`;
+const HELP_IT=`1. ORDINI
+Come posso effettuare un ordine?
+Sfoglia la collezione, scegli i tuoi articoli preferiti, seleziona la taglia e aggiungili al carrello. Vai al checkout e completa l’acquisto.
+Posso modificare o annullare il mio ordine?
+Se devi modificare l’ordine, contattaci il prima possibile. Dopo l’elaborazione o la spedizione, le modifiche potrebbero non essere più possibili.
+Come posso seguire il mio ordine?
+Dopo la spedizione riceverai un’email di conferma con le informazioni di tracciamento, quando disponibili.
+2. SPEDIZIONE E CONSEGNA
+Quanto tempo richiede la spedizione?
+I tempi dipendono dalla località e dal metodo di spedizione scelto al checkout. Durante l’acquisto vedrai una stima della consegna.
+Spedite all’estero?
+Le destinazioni disponibili sono mostrate al checkout.
+Il mio ordine non è arrivato. Cosa devo fare?
+Se l’ordine impiega più del previsto, contatta l’assistenza indicando il numero dell’ordine.
+3. RESI E RIMBORSI
+Posso restituire un articolo?
+Sì. I resi sono accettati secondo la nostra politica di resi e rimborsi e le leggi a tutela dei consumatori.
+Come richiedo un reso?
+Contatta l’assistenza indicando il numero dell’ordine e il motivo del reso. Ti guideremo nella procedura.
+Quanto tempo richiede un rimborso?
+Dopo l’approvazione e l’elaborazione del reso, il rimborso è effettuato sul metodo di pagamento originale, quando possibile. I tempi possono variare in base al fornitore di pagamento.
+4. PRODOTTI E TAGLIE
+Come scelgo la taglia giusta?
+Ti consigliamo di controllare la guida alle taglie nella pagina del prodotto prima di ordinare.
+Il prodotto sarà identico alle foto?
+Facciamo il possibile per mostrare i prodotti con precisione, ma i colori possono variare leggermente in base allo schermo.
+Un articolo è esaurito. Tornerà disponibile?
+Il riassortimento dipende dalla disponibilità. Segui YC CLOTHES sui social per restare aggiornato su nuove collezioni e uscite.
+5. PAGAMENTI
+Quali metodi di pagamento accettate?
+Tutti i metodi disponibili sono mostrati al checkout e possono includere carte di credito e debito e altri fornitori supportati.
+I miei dati di pagamento sono al sicuro?
+Sì. I pagamenti sono gestiti da fornitori sicuri per proteggere i tuoi dati finanziari.
+6. CONTATTACI
+Ti serve ancora aiuto? Siamo felici di assisterti.
+Per domande o dubbi, contatta il nostro servizio clienti.
+Email: [il tuo indirizzo email]
+Brand: YC CLOTHES
+Assistenza clienti: [i tuoi orari di assistenza]
+Indica il numero dell’ordine quando ci contatti per un acquisto già effettuato.`;
+const POL_FR=`1. CONFIDENTIALITÉ
+Chez YC CLOTHES, nous respectons votre vie privée et nous engageons à protéger vos données personnelles.
+Nous pouvons collecter votre nom, adresse e-mail, numéro de téléphone, adresses de facturation et de livraison et informations de paiement lorsque vous passez commande ou nous contactez.
+Vos données servent à :
+* Traiter et livrer vos commandes.
+* Assurer le service client.
+* Envoyer les confirmations et le suivi des commandes.
+* Améliorer notre site et l’expérience d’achat.
+* Respecter nos obligations légales.
+Nous ne vendons pas vos données à des tiers. Elles peuvent être partagées avec des prestataires de confiance si nécessaire pour traiter votre commande.
+2. LIVRAISON
+Nous nous efforçons de traiter et d’expédier les commandes le plus vite possible.
+* Traitement des commandes : [1 à 3 jours ouvrés].
+* Délai de livraison estimé : [3 à 7 jours ouvrés].
+* Les frais de livraison sont calculés au paiement.
+* Après l’expédition, vous recevrez un e-mail de confirmation avec le suivi, s’il est disponible.
+Les délais peuvent varier selon votre localisation, les retards du transporteur et d’autres circonstances indépendantes de notre volonté.
+3. RETOURS ET REMBOURSEMENTS
+Nous souhaitons que vous soyez satisfait de votre achat.
+Si vous n’êtes pas entièrement satisfait, vous pouvez demander un retour conformément au droit de la consommation applicable.
+Pour demander un retour :
+* Contactez-nous à [votre adresse e-mail].
+* Indiquez votre numéro de commande.
+* Expliquez le motif du retour.
+* Attendez nos instructions avant de renvoyer l’article.
+Les produits doivent être retournés dans leur état d’origine, non portés, non utilisés et avec toutes les étiquettes, sous réserve de vos droits légaux.
+Les remboursements sont effectués sur le moyen de paiement d’origine, si possible.
+4. CONDITIONS GÉNÉRALES
+En accédant à YC CLOTHES et en y achetant, vous acceptez les conditions suivantes.
+* Tous les produits sont soumis à disponibilité.
+* Les images des produits sont aussi fidèles que possible.
+* Les prix sont affichés dans la devise applicable et peuvent inclure les taxes.
+* YC CLOTHES peut corriger les erreurs de prix ou de description.
+* Les commandes peuvent être annulées si le paiement ne peut être vérifié ou si les produits sont indisponibles.
+* Les clients doivent fournir des informations de livraison exactes.
+Ces conditions ne limitent aucun droit impératif des consommateurs prévu par la loi.
+5. PAIEMENT
+YC CLOTHES accepte les moyens de paiement affichés lors du paiement.
+Les moyens disponibles peuvent inclure :
+* YC Coins.
+* Cartes de crédit et de débit.
+* PayPal.
+* Apple Pay.
+* Google Pay.
+* D’autres prestataires disponibles.
+Les paiements sont traités par des prestataires sécurisés. YC CLOTHES ne conserve pas les données complètes des cartes.
+6. COOKIES
+Notre site peut utiliser des cookies et des technologies similaires pour améliorer votre navigation.
+Les cookies peuvent servir à :
+* Assurer le bon fonctionnement du site.
+* Mémoriser vos préférences.
+* Analyser le trafic.
+* Soutenir la publicité et le marketing, lorsque le consentement est requis.
+Vous pouvez gérer vos préférences dans les paramètres de consentement aux cookies.
+7. DROIT DE RÉTRACTATION
+Les clients de l’Union européenne disposent en général d’un droit de rétractation de 14 jours après réception des articles, sans motif, sauf exceptions légales.
+Pour l’exercer, informez YC CLOTHES via notre e-mail officiel.
+Les remboursements sont traités conformément au droit de la consommation.
+8. CONTACT ET SERVICE CLIENT
+Pour toute question sur votre commande, nos produits ou nos politiques, contactez-nous.
+* Marque : YC CLOTHES
+* E-mail : [votre adresse e-mail]
+* Site web : [l’adresse de votre site]
+* Service client : [vos horaires]
+Nous ferons de notre mieux pour répondre rapidement.`;
+const HELP_FR=`1. COMMANDES
+Comment passer commande ?
+Parcourez la collection, choisissez vos articles, sélectionnez la taille et ajoutez-les au panier. Passez au paiement pour finaliser l’achat.
+Puis-je modifier ou annuler ma commande ?
+Contactez-nous dès que possible. Une fois la commande traitée ou expédiée, les modifications peuvent ne plus être possibles.
+Comment suivre ma commande ?
+Après l’expédition, vous recevrez un e-mail de confirmation avec le suivi, s’il est disponible.
+2. EXPÉDITION ET LIVRAISON
+Combien de temps prend la livraison ?
+Le délai dépend de votre localisation et du mode de livraison choisi. Une estimation est indiquée pendant l’achat.
+Livrez-vous à l’étranger ?
+Les destinations disponibles sont affichées au paiement.
+Ma commande n’est pas arrivée. Que faire ?
+En cas de retard, contactez le service client avec votre numéro de commande.
+3. RETOURS ET REMBOURSEMENTS
+Puis-je retourner un article ?
+Oui. Les retours sont acceptés selon notre politique de retours et le droit de la consommation.
+Comment demander un retour ?
+Contactez le service client avec votre numéro de commande et le motif. Nous vous guiderons.
+Combien de temps prend un remboursement ?
+Après validation du retour, le remboursement est effectué sur le moyen de paiement d’origine, si possible. Les délais varient selon le prestataire.
+4. PRODUITS ET TAILLES
+Comment choisir la bonne taille ?
+Consultez le guide des tailles sur la page du produit avant de commander.
+Le produit sera-t-il identique aux photos ?
+Nous les présentons le plus fidèlement possible, mais les couleurs peuvent varier selon l’écran.
+Un article est épuisé. Reviendra-t-il ?
+Le réassort dépend de la disponibilité. Suivez YC CLOTHES sur les réseaux sociaux.
+5. PAIEMENTS
+Quels moyens de paiement acceptez-vous ?
+Ils sont affichés au paiement et peuvent inclure les cartes et d’autres prestataires.
+Mes données de paiement sont-elles protégées ?
+Oui. Les paiements passent par des prestataires sécurisés.
+6. NOUS CONTACTER
+Besoin d’aide ? Nous sommes là pour vous.
+Pour toute question, contactez notre service client.
+E-mail : [votre adresse e-mail]
+Marque : YC CLOTHES
+Service client : [vos horaires]
+Indiquez votre numéro de commande pour un achat existant.`;
+const POL_ES=`1. PRIVACIDAD
+En YC CLOTHES respetamos tu privacidad y nos comprometemos a proteger tus datos personales.
+Podemos recopilar tu nombre, correo, teléfono, dirección de facturación, dirección de envío y datos de pago cuando haces un pedido o nos contactas.
+Tus datos se usan para:
+* Procesar y entregar tus pedidos.
+* Ofrecer atención al cliente.
+* Enviar confirmaciones y novedades del pedido.
+* Mejorar la web y la experiencia de compra.
+* Cumplir obligaciones legales.
+No vendemos tus datos a terceros. Pueden compartirse con proveedores de confianza cuando sea necesario para completar tu pedido.
+2. ENVÍOS
+Procuramos procesar y enviar los pedidos lo antes posible.
+* Los pedidos se procesan en [1–3 días laborables].
+* Plazo de entrega estimado: [3–7 días laborables].
+* Los gastos de envío se calculan al pagar.
+* Tras el envío recibirás un correo de confirmación con el seguimiento, si está disponible.
+Los plazos pueden variar según la ubicación, retrasos del transportista y otras circunstancias ajenas a nosotros.
+3. DEVOLUCIONES Y REEMBOLSOS
+Queremos que quedes satisfecho con tu compra.
+Si no estás del todo satisfecho, puedes solicitar una devolución según las leyes de consumo aplicables.
+Para solicitarla:
+* Escríbenos a [tu correo electrónico].
+* Indica el número de pedido.
+* Explica el motivo.
+* Espera nuestras instrucciones antes de enviar el artículo.
+Los productos deben devolverse en su estado original, sin usar y con todas las etiquetas, sin perjuicio de tus derechos legales.
+Los reembolsos se hacen en el método de pago original, cuando sea posible.
+4. TÉRMINOS Y CONDICIONES
+Al acceder y comprar en YC CLOTHES aceptas los siguientes términos.
+* Todos los productos están sujetos a disponibilidad.
+* Las imágenes se muestran con la mayor precisión posible.
+* Los precios se indican en la moneda aplicable y pueden incluir impuestos.
+* YC CLOTHES puede corregir errores de precio o descripción.
+* Los pedidos pueden cancelarse si no se verifica el pago o no hay existencias.
+* El cliente debe facilitar datos de envío correctos.
+Nada en estos términos limita los derechos obligatorios del consumidor previstos por la ley.
+5. PAGOS
+YC CLOTHES acepta los métodos de pago mostrados al pagar.
+Pueden incluir:
+* YC Coins.
+* Tarjetas de crédito y débito.
+* PayPal.
+* Apple Pay.
+* Google Pay.
+* Otros proveedores disponibles.
+Los pagos se procesan con proveedores seguros. YC CLOTHES no guarda los datos completos de las tarjetas.
+6. COOKIES
+La web puede usar cookies y tecnologías similares para mejorar tu navegación.
+Pueden usarse para:
+* Garantizar el funcionamiento de la web.
+* Recordar tus preferencias.
+* Analizar el tráfico.
+* Apoyar publicidad y marketing, cuando se requiera consentimiento.
+Puedes gestionar tus preferencias en los ajustes de consentimiento de cookies.
+7. DERECHO DE DESISTIMIENTO
+Los clientes de la Unión Europea suelen tener derecho a desistir en los 14 días siguientes a la recepción, sin dar motivos, salvo excepciones legales.
+Para ejercerlo, comunícalo a YC CLOTHES en nuestro correo oficial.
+Los reembolsos se gestionan según la normativa de consumo.
+8. CONTACTO Y ATENCIÓN AL CLIENTE
+Si tienes preguntas sobre tu pedido, productos o políticas, contáctanos.
+* Marca: YC CLOTHES
+* Correo: [tu correo electrónico]
+* Web: [la dirección de tu web]
+* Atención al cliente: [tu horario]
+Responderemos lo antes posible.`;
+const HELP_ES=`1. PEDIDOS
+¿Cómo hago un pedido?
+Explora la colección, elige tus artículos, selecciona la talla y añádelos al carrito. Finaliza la compra en la pantalla de pago.
+¿Puedo modificar o cancelar mi pedido?
+Contáctanos cuanto antes. Una vez procesado o enviado, puede que ya no sea posible.
+¿Cómo sigo mi pedido?
+Tras el envío recibirás un correo con el seguimiento, si está disponible.
+2. ENVÍO Y ENTREGA
+¿Cuánto tarda el envío?
+Depende de tu ubicación y del método elegido. Verás una estimación durante la compra.
+¿Hacéis envíos internacionales?
+Los destinos disponibles se muestran al pagar.
+Mi pedido no ha llegado. ¿Qué hago?
+Si tarda más de lo previsto, contacta con nosotros indicando el número de pedido.
+3. DEVOLUCIONES Y REEMBOLSOS
+¿Puedo devolver un artículo?
+Sí, según nuestra política de devoluciones y las leyes de consumo.
+¿Cómo solicito una devolución?
+Contáctanos con el número de pedido y el motivo. Te guiaremos.
+¿Cuánto tarda un reembolso?
+Tras aprobar la devolución, se hace en el método de pago original, cuando sea posible. El plazo depende del proveedor.
+4. PRODUCTOS Y TALLAS
+¿Cómo elijo mi talla?
+Consulta la guía de tallas en la página del producto antes de pedir.
+¿El producto será igual que en las fotos?
+Lo mostramos con la mayor precisión posible, pero los colores pueden variar según la pantalla.
+Un artículo está agotado. ¿Volverá?
+La reposición depende de la disponibilidad. Sigue a YC CLOTHES en redes sociales.
+5. PAGOS
+¿Qué métodos de pago aceptáis?
+Se muestran al pagar e incluyen tarjetas y otros proveedores.
+¿Están seguros mis datos de pago?
+Sí. Los pagos se gestionan con proveedores seguros.
+6. CONTACTO
+¿Necesitas más ayuda? Estamos para ayudarte.
+Contacta con nuestro servicio de atención al cliente.
+Correo: [tu correo electrónico]
+Marca: YC CLOTHES
+Atención al cliente: [tu horario]
+Incluye el número de pedido si es sobre una compra.`;
+function renderPages(){if(lang=='fr'){makePage($('#pp'),'YC CLOTHES<br>POLITIQUES OFFICIELLES','Bienvenue chez YC CLOTHES. Veuillez lire attentivement nos politiques avant de commander.',POL_FR);makePage($('#hp'),'CENTRE D’AIDE – YC CLOTHES','Bienvenue dans le centre d’aide. Retrouvez ci-dessous les informations sur les commandes, la livraison, les paiements et les retours.',HELP_FR,'<p style="text-align:center;margin-top:28px"><b>YC CLOTHES</b><br>Merci d’avoir choisi YC CLOTHES.</p>')}else if(lang=='es'){makePage($('#pp'),'YC CLOTHES<br>POLÍTICAS OFICIALES','Bienvenido a YC CLOTHES. Lee atentamente nuestras políticas antes de hacer un pedido.',POL_ES);makePage($('#hp'),'CENTRO DE AYUDA – YC CLOTHES','Bienvenido al centro de ayuda. Aquí tienes la información sobre pedidos, envíos, pagos y devoluciones.',HELP_ES,'<p style="text-align:center;margin-top:28px"><b>YC CLOTHES</b><br>Gracias por elegir YC CLOTHES.</p>')}else if(lang=='it'){
+makePage($('#pp'),'YC CLOTHES<br>POLITICHE UFFICIALI DEL NEGOZIO','Benvenuto in YC CLOTHES. Vogliamo offrirti un’esperienza di acquisto semplice, trasparente e piacevole. Leggi con attenzione le nostre politiche prima di effettuare un ordine.',POL_IT);
+makePage($('#hp'),'CENTRO ASSISTENZA – YC CLOTHES','Benvenuto nel Centro Assistenza di YC CLOTHES.<br>Vogliamo rendere i tuoi acquisti semplici e piacevoli. Qui sotto trovi le informazioni su ordini, spedizioni, pagamenti e resi.',HELP_IT,'<p style="text-align:center;margin-top:28px"><b>YC CLOTHES</b><br>Grazie per aver scelto YC CLOTHES. Apprezziamo il tuo sostegno.</p>');
+}else{
 makePage($('#pp'),'YC CLOTHES<br>OFFICIAL STORE POLICIES','Welcome to YC CLOTHES. Our goal is to provide a smooth, transparent and enjoyable shopping experience. Please read our store policies carefully before placing an order.',POL);
 makePage($('#hp'),'HELP CENTER – YC CLOTHES','Welcome to the YC CLOTHES Help Center.<br>We\'re here to make your shopping experience as easy and enjoyable as possible. Whether you have questions about your order, shipping, payments or returns, you\'ll find the information you need below.',HELP,'<p style="text-align:center;margin-top:28px"><b>YC CLOTHES</b><br>Thank you for choosing YC CLOTHES. We appreciate your support.</p>');
+}}
+renderPages();
+addEventListener('click',e=>{if(e.target.closest('[data-lang]'))renderPages()});
 const openPage=id=>{const r=$(id);r.classList.add('on');r.scrollTop=0;smooth()};
 const openPop=show;show=k=>k=='policy'?openPage('#pp'):k=='help'?openPage('#hp'):openPop(k);
 $('#cp').innerHTML='<div><button class="back sq g" data-back aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>YCC COLLAB</h1>'+['Yeezy','New Era','NITROUS','Don Toliver'].map(b=>`<article class="sq g">${ico('collab')}<h2>YC CLOTHES x ${b}</h2><p>COMING SOON</p></article>`).join('')+'</div>';
 $('#cp').addEventListener('click',e=>{if(e.target.closest('[data-back]'))$('#cp').classList.remove('on')});
 const beforeCollab=show;show=k=>k=='n1'?openPage('#cp'):beforeCollab(k);
+['#veil','#shade'].forEach(s=>['touchmove','wheel'].forEach(t=>$(s).addEventListener(t,e=>e.preventDefault(),{passive:false})));
+T.buy='<h2>PURCHASE COINS</h2><p class="big">NOT AVAILABLE YET</p>';
+Object.assign(D,{'PURCHASE MORE':['ACQUISTA ALTRI','ACHETER PLUS','COMPRAR MÁS'],'PURCHASE COINS':['ACQUISTA COINS','ACHETER DES COINS','COMPRAR COINS'],'NOT AVAILABLE YET':['NON ANCORA DISPONIBILE','PAS ENCORE DISPONIBLE','AÚN NO DISPONIBLE']});
+const START=Date.parse('2026-12-29T20:00:00+01:00'),END=Date.parse('2027-01-01T00:00:00+01:00');
+$('.look .motto').insertAdjacentHTML('beforeend','<div id="cd" role="timer"><div class="t"></div><div class="r">'+'<div class="c sq g"><b></b><small></small></div>'.repeat(4)+'</div></div>');
+const CD={en:['STARTS IN','RUNWAY LIVE · ENDS IN','RUNWAY ENDED','DAYS','HRS','MIN','SEC'],it:['INIZIA TRA','SFILATA LIVE · FINISCE TRA','SFILATA TERMINATA','GIORNI','ORE','MIN','SEC'],fr:['COMMENCE DANS','DÉFILÉ EN DIRECT · FIN DANS','DÉFILÉ TERMINÉ','JOURS','H','MIN','SEC'],es:['EMPIEZA EN','DESFILE EN VIVO · TERMINA EN','DESFILE TERMINADO','DÍAS','HORAS','MIN','SEG']};
+let cdKey='';
+function tick(){const now=Date.now(),st=now<START?0:now<END?1:2,L=CD[lang]||CD.en;
+let s=st==2?0:Math.max(0,Math.ceil(((st?END:START)-now)/1000));
+const v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+$('#cd').style.display=st==2?'none':'';$('.look .motto p.j+p').textContent=st<2?'29.12-31.12':({it:'DROP IN ARRIVO',fr:'DROP BIENTÔT',es:'DROP PRONTO'}[lang]||'DROP SOON');$('#cd .t').textContent=L[st];$('#cd').closest('.motto').classList.toggle('live',st==1);$('#cd .r').style.display=st==2?'none':'';
+document.querySelectorAll('#cd .c').forEach((c,i)=>{c.querySelector('b').textContent=String(v[i]).padStart(2,'0');c.querySelector('small').textContent=L[i+3]});
+if(cdKey!=lang+st){cdKey=lang+st;smooth()}}
+tick();setInterval(tick,1000);
 smooth();document.fonts.ready.then(smooth);addEventListener('resize',smooth);
 </script>
 </body>
